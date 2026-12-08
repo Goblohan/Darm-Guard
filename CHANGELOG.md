@@ -4,6 +4,10 @@ Every release of DARM Guard, newest first. Each entry says what changed and, whe
 
 Versions 0.22.0 and earlier were published under the MIT License; later versions under Apache-2.0 (see [NOTICE](NOTICE)).
 
+## Unreleased
+
+A fix, found by our own evidence study (Paper III, E1-02 and E1-04). `darm-guard audit` passed a byte-exact prefix of a valid log, including one that ended after a write's prepared record while the written file existed, and neither `audit` nor `report` mentioned checkpoint publication failures the broker had recorded. Now `verify_world` reports a file whose request has no recorded outcome; `audit --checkpoints` checks the log against the published checkpoints (truncation below one is a finding), says plainly when freshness was not checked, and `--require-checkpoints` makes that a failure; `audit` counts recorded checkpoint failures as findings and `report` warns about them. Without published checkpoints, entries after the last one can still be removed undetected; that limit is unchanged and now stated in the output. New gate step `tests/evidence_freshness.py` (8 predictions; 1 of 8 hold on 0.28.1) and two mutations. No change to the kernel or to authorization decisions.
+
 ## 0.28.1
 
 Documentation and packaging coherence release. Aligns the published project description with the current README, clarifies CI and release behavior, and adds evaluator-facing installation and source links. No runtime authorization behavior changes.
