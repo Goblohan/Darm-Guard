@@ -1684,6 +1684,13 @@ def verify_world(cfg: BrokerConfig, audit_path: str, key: bytes) -> dict:
     findings = []
     legacy = []   # v1 (HMAC) attestations still verifying during the transition
     latest, logged = _latest_entries(audit_path)   # B8: the latest entry per target, typed
+    resolved = set()                                # requests whose outcome is in the log
+    if audit_path and os.path.exists(audit_path):
+        for line in open(audit_path):
+            if line.strip():
+                e = json.loads(line)
+                if e.get("event") in ("outcome", "reconciled"):
+                    resolved.add(e.get("request_id"))
     root = cfg.workspace
     for dirpath, _dirs, files in os.walk(root, followlinks=False):
         for name in files:
@@ -1715,6 +1722,10 @@ def verify_world(cfg: BrokerConfig, audit_path: str, key: bytes) -> dict:
             if a["rid"] not in logged:
                 findings.append({"target": logical, "finding":
                     "attested request missing from the log (entries truncated or deleted)"})
+            elif a["rid"] not in resolved:
+                findings.append({"target": logical, "finding":
+                    "the file exists but its request has no recorded outcome "
+                    "(the log ends before this effect was recorded)"})
             elif logical in latest and latest[logical][1] == "delete":
                 findings.append({"target": logical, "finding":
                     "the log records a deletion but the file exists"})

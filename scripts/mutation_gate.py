@@ -15,6 +15,7 @@ TARGETS = {   # mutations whose check lives outside the broker; every other muta
     "kernel reply not bound to its request": "darm_guard/kernel.py",
     "cone without callees": "scripts/effect_inventory.py",
     "references are not routes": "scripts/effect_inventory.py",
+    "checkpoint failures hidden": "darm_guard/evidence.py",
 }
 
 LIFT = '''
@@ -72,6 +73,9 @@ MUTATIONS = {
     "cone without callees": [('    down = closure(up, callees)', '    down = set()')],
     "references are not routes": [('self.calls[self.qual()].add(n.attr)', 'pass'),
                                   ('self.calls[self.qual()].add(n.id)', 'pass')],
+    "outcome-less request accepted": [('            elif a["rid"] not in resolved:', '            elif False:')],
+    "checkpoint failures hidden": [('    return [e for e in _entries(audit_path) if e.get("event") == "checkpoint_failed"]',
+                                    '    return []')],
     "premises ignored": [('next((i for i in fitting if _premise_problem(self.cfg, i) is None), None)',
                           'next((i for i in fitting), None)')],
 }
