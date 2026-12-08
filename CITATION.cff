@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/Goblohan/Darm-Guard"
 url: "https://pypi.org/project/darm-guard/"
 license: Apache-2.0
-version: "0.28.1"
+version: "0.28.2"
 keywords: ["AI agents", "authorization", "reference monitor", "formal verification", "Lean 4", "assurance"]
 references:
   - type: software
