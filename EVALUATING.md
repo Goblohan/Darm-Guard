@@ -91,7 +91,9 @@ checks the log's hash chain, and
 
 checks every file in the workspace against the log, in both directions, with the public key alone. A hash chain
 detects edits but not the removal of its newest entries; started with `--checkpoint-sink`, the broker also
-publishes signed checkpoints of the log to a place this host cannot rewrite, which detect that too.
+publishes signed checkpoints of the log to a place this host cannot rewrite, which detect that too, up to the
+last checkpoint published: pass them to `darm-guard audit --checkpoints <sink>/<genesis>.checkpoints.jsonl`.
+Without `--checkpoints`, `audit` says that freshness was not checked; with `--require-checkpoints` it fails.
 
 Or, as one command each:
 

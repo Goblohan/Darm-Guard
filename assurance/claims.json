@@ -356,10 +356,12 @@
    "modelled": false,
    "tests": [
     "tests/checkpoint_test.py",
-    "tests/checkpoint_broker.py"
+    "tests/checkpoint_broker.py",
+    "tests/evidence_freshness.py"
    ],
    "implementation": [
-    "darm_guard/checkpoint.py:check_log"
+    "darm_guard/checkpoint.py:check_log",
+    "darm_guard/evidence.py:audit"
    ],
    "correspondence": "Operational and cryptographic, tested, not modelled.",
    "counterexample": "A recomputed hash chain passes the chain check alone.",
